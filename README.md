@@ -2,6 +2,20 @@
 
 Experimental PHP 8.5 library for a small form profile of [A2UI 1.0](https://a2ui.org/). No Symfony dependency. Install with `composer require survos/a2ui`.
 
+## Coffee break
+
+[Symfony TUI Extras](https://github.com/survos/tui-extras-bundle/blob/main/A2UI.md) renders a coffee order form from [this A2UI document](https://github.com/survos/tui-extras-bundle/blob/main/demo/a2ui/coffee.json). Selecting **Preview order** prints a JSON action locally. No order is placed.
+
+![Terminal demo selecting a latte with cream and cinnamon, entering Sam, and previewing the resulting A2UI action](docs/coffee.gif)
+
+[Original asciinema recording](https://github.com/survos/tui-extras-bundle/blob/main/demo/a2ui/coffee.cast)
+
+<!-- From lib/a2ui with agg 1.9.0
+agg --theme github-dark --font-size 18 --line-height 1.25 --speed 0.8 --rows 21 --select '1.23..' --last-frame-duration 1 ../../bu/tui-extras-bundle/demo/a2ui/coffee.cast docs/coffee.gif
+-->
+
+## Parse a form
+
 ~~~php
 use Survos\A2ui\Form;
 
