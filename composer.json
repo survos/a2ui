@@ -1,0 +1,17 @@
+{
+    "name": "survos/a2ui",
+    "description": "Parse a bounded A2UI 1.0 form and resolve its action in PHP.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Survos\\A2ui\\": "src/"
+        }
+    }
+}

@@ -1,2 +1,22 @@
-# a2ui
-Parse a bounded A2UI 1.0 form and resolve its action in PHP.. Split from survos/mono (lib/a2ui)
+# survos/a2ui
+
+Experimental PHP 8.5 library for a small form profile of [A2UI 1.0](https://a2ui.org/). No Symfony dependency. Install with `composer require survos/a2ui`.
+
+~~~php
+use Survos\A2ui\Form;
+
+$form = Form::parse($json);
+$model = $form->initial;
+// A renderer presents $form->lines and $form->fields, then updates $model.
+if ($submitted && null === $form->firstInvalid($model)) {
+    $event = $form->action($model);
+}
+~~~
+
+The caller supplies explicit submission and cancellation. Parsing throws JsonException for malformed JSON or InvalidArgumentException for unsupported forms. The library resolves declared context bindings into an action envelope. It never invokes an action. Authorize the event separately in the host application.
+
+## Accepted profile
+
+One A2UI 1.0 createSurface with explicit Basic catalogId, inline components and flat dataModel. The root Column lists zero or more literal Text lines, then fields, then one Button with a separate Text child and action.event. Fields require labels and distinct /key bindings. A mutuallyExclusive ChoicePicker stores [] or [value]. A multipleSelection ChoicePicker stores a list of distinct option values, including the empty list. TextField stores a single line. Submission requires nonblank text and one listed choice per mutuallyExclusive picker. Event context values are literal strings or /key bindings. All fields must have initial values. No incremental messages, nested layouts, styling, expressions, functions, remote resources or additional properties. Strings are displayed literally. The parser rejects control and format characters, documents over 64 KiB, lists over 32 and text over 512 bytes. IDs use ASCII letters, digits and underscores, starting with a letter or underscore. Surface IDs and option values may also contain hyphens.
+
+In mono, run `../../vendor/bin/phpunit --no-configuration --bootstrap src/Form.php tests`. See `bu/tui-extras-bundle/demo/a2ui/coffee.json` for a complete example.
