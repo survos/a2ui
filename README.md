@@ -10,8 +10,8 @@ Experimental PHP 8.5 library for a small form profile of [A2UI 1.0](https://a2ui
 
 [Original asciinema recording](https://github.com/survos/tui-extras-bundle/blob/main/demo/a2ui/coffee.cast)
 
-<!-- From lib/a2ui with agg 1.9.0
-agg --theme github-dark --font-size 18 --line-height 1.25 --speed 0.8 --rows 21 --select '1.23..' --last-frame-duration 1 ../../bu/tui-extras-bundle/demo/a2ui/coffee.cast docs/coffee.gif
+<!-- To regenerate the GIF with agg 1.9.0, download the linked recording as coffee.cast in this repository’s root.
+agg --theme github-dark --font-size 18 --line-height 1.25 --speed 0.8 --rows 21 --select '1.23..' --last-frame-duration 1 coffee.cast docs/coffee.gif
 -->
 
 ## Parse a form
@@ -33,4 +33,13 @@ The caller supplies explicit submission and cancellation. Parsing throws JsonExc
 
 One A2UI 1.0 createSurface with explicit Basic catalogId, inline components and flat dataModel. The root Column lists zero or more literal Text lines, then fields, then one Button with a separate Text child and action.event. Fields require labels and distinct /key bindings. A mutuallyExclusive ChoicePicker stores [] or [value]. A multipleSelection ChoicePicker stores a list of distinct option values, including the empty list. TextField stores a single line. Submission requires nonblank text and one listed choice per mutuallyExclusive picker. Event context values are literal strings or /key bindings. All fields must have initial values. No incremental messages, nested layouts, styling, expressions, functions, remote resources or additional properties. Strings are displayed literally. The parser rejects control and format characters, documents over 64 KiB, lists over 32 and text over 512 bytes. IDs use ASCII letters, digits and underscores, starting with a letter or underscore. Surface IDs and option values may also contain hyphens.
 
-In mono, run `../../vendor/bin/phpunit --no-configuration --bootstrap src/Form.php tests`. See `bu/tui-extras-bundle/demo/a2ui/coffee.json` for a complete example.
+## Run the tests
+
+From a checkout of [survos/a2ui](https://github.com/survos/a2ui), run
+
+~~~sh
+composer install
+vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests
+~~~
+
+For a complete form, see [coffee.json in TUI Extras](https://github.com/survos/tui-extras-bundle/blob/main/demo/a2ui/coffee.json).
